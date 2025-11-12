@@ -1,0 +1,72 @@
+* { box-sizing: border-box; }
+:root {
+  --bg: #0b0e14;
+  --panel: #111622;
+  --muted: #9aa4b2;
+  --text: #e6edf3;
+  --primary: #3b82f6;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --border: #263042;
+  --accent: #1f2937;
+}
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+
+.app-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--panel); position: sticky; top: 0; z-index: 2; }
+.app-header h1 { margin: 0; font-size: 20px; }
+
+.container { padding: 20px; max-width: 1200px; margin: 0 auto; }
+
+.toolbar { display: flex; gap: 10px; align-items: center; padding: 10px 20px; border-bottom: 1px solid var(--border); background: #0d1320; position: sticky; top: 58px; z-index: 1; }
+.toolbar .spacer { flex: 1; }
+
+button, .file-btn { background: var(--accent); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+button:hover, .file-btn:hover { filter: brightness(1.15); }
+button.primary { background: var(--primary); border-color: transparent; }
+button.success { background: var(--success); border-color: transparent; }
+button.danger { background: var(--danger); border-color: transparent; }
+button.warning { background: var(--warning); border-color: transparent; }
+button.small { padding: 6px 10px; font-size: 12px; }
+button.icon { padding: 2px 8px; font-size: 18px; border-radius: 6px; }
+
+.file-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; }
+.file-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+.grid.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 12px; color: var(--muted); }
+.field input, .field textarea { padding: 10px; border-radius: 8px; background: var(--panel); color: var(--text); border: 1px solid var(--border); font-size: 14px; }
+.field textarea { resize: vertical; }
+
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; margin-bottom: 10px; }
+.section-header h2 { margin: 0; font-size: 16px; }
+
+.table-wrapper { overflow: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
+.table { width: 100%; border-collapse: collapse; min-width: 800px; }
+.table th, .table td { border-bottom: 1px solid var(--border); padding: 8px 10px; }
+.table th { position: sticky; top: 0; background: #0f1626; text-align: left; color: var(--muted); font-weight: 600; }
+.table tfoot td { background: #0f1626; }
+.right { text-align: right; }
+.center { text-align: center; }
+.mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+
+.input-with-suffix { position: relative; }
+.input-with-suffix .suffix { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 12px; }
+.input-with-suffix input { padding-left: 34px; width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
+
+.cell-input { width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+.cell-input.number { text-align: right; }
+
+.badge { padding: 4px 8px; border-radius: 999px; font-size: 12px; border: 1px solid var(--border); background: #0d1320; text-transform: uppercase; letter-spacing: .08em; }
+.badge.paid { background: rgba(16,185,129,.15); color: #34d399; border-color: rgba(16,185,129,.25); }
+.badge.reject { background: rgba(239,68,68,.15); color: #f87171; border-color: rgba(239,68,68,.25); }
+.badge.draft { background: rgba(59,130,246,.15); color: #93c5fd; border-color: rgba(59,130,246,.25); }
+
+.summary { margin-top: 18px; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); display: flex; justify-content: flex-end; }
+.summary .headline { font-size: 12px; color: var(--muted); }
+.summary .amount { font-size: 28px; font-weight: 700; margin-top: 6px; }
+
+@media (max-width: 900px){
+  .grid.two { grid-template-columns: 1fr; }
+}
