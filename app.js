@@ -66,10 +66,10 @@
     });
 
     doc.lines.forEach(line => {
+      const pct = sumNett > 0 ? (line.nett / sumNett) : 0;
+      line.percentDiscount = pct;
+      line.amountDiscount = pct * disc;
       if (line.purchasePrice > 0) {
-        const pct = sumNett > 0 ? (line.nett / sumNett) : 0;
-        line.percentDiscount = pct;
-        line.amountDiscount = pct * disc;
         line.subtotal = line.nett - line.amountDiscount;
       } else {
         line.subtotal = 0;
